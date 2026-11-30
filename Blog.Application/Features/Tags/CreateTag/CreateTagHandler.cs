@@ -5,10 +5,7 @@ using Blog.Domain.Entities;
 
 namespace Blog.Application.Features.Tags.CreateTag
 {
-    public class CreateTagHandler(
-        ITagRepository tagRepository,
-        IUnitOfWork unitOfWork,
-        CreateTagValidator validator)
+    public class CreateTagHandler(ITagRepository tagRepository, IUnitOfWork unitOfWork, CreateTagValidator validator)
     {
         private readonly ITagRepository _tagRepository = tagRepository;
         private readonly IUnitOfWork _unitOfWork = unitOfWork;

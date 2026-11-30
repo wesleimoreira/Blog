@@ -12,10 +12,9 @@ namespace Blog.Application.Features.Categories.GetCategoryById
         {
             var category = await _categoryRepository.GetByIdAsync(id, cancellationToken);
 
-            if (category is null)
-                throw new NotFoundException("Category was not found.");
-
-            return new GetCategoriesResponse(category.Id, category.Name, category.Slug, category.Description);
+            return category is null
+                ? throw new NotFoundException("Category was not found.")
+                : new GetCategoriesResponse(category.Id, category.Name, category.Slug, category.Description);
         }
     }
 }

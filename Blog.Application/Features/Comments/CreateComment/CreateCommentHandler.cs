@@ -7,11 +7,7 @@ using FluentValidation;
 namespace Blog.Application.Features.Comments.CreateComment
 {
 
-    public sealed class CreateCommentHandler(
-        ICommentRepository commentRepository,
-        IPostRepository postRepository,
-        IUnitOfWork unitOfWork,
-        CreateCommentValidator validator)
+    public sealed class CreateCommentHandler(ICommentRepository commentRepository, IPostRepository postRepository, IUnitOfWork unitOfWork, CreateCommentValidator validator)
     {
         private readonly ICommentRepository _commentRepository = commentRepository;
         private readonly IPostRepository _postRepository = postRepository;
