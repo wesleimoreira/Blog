@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: dotnet restore Blog.slnx
+      - name: Build
+        run: dotnet build Blog.slnx --configuration Release --no-restore
+      - name: Testes unitários (Domain)
+        run: dotnet test tests/Blog.Domain.Tests/Blog.Domain.Tests.csproj --configuration Release --no-build
+      - name: Testes unitários (Application)
+        run: dotnet test tests/Blog.Application.Tests/Blog.Application.Tests.csproj --configuration Release --no-build
+      - name: Testes de integração (Testcontainers + SQL Server)
+        run: dotnet test tests/Blog.IntegrationTests/Blog.IntegrationTests.csproj --configuration Release --no-build
