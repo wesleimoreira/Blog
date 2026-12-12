@@ -1,5 +1,7 @@
 # Blog
 
+[![CI](https://github.com/wesleiMoreira/Blog/actions/workflows/ci.yml/badge.svg)](https://github.com/wesleiMoreira/Blog/actions/workflows/ci.yml)
+
 Plataforma de blog em desenvolvimento contínuo, construída como projeto pessoal de estudo e portfólio. O foco atual é o back-end: uma API em ASP.NET Core organizada com Clean Architecture e princípios SOLID, com autenticação, persistência em SQL Server e testes automatizados, incluindo testes de integração.
 
 ## Stack
